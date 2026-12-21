@@ -388,6 +388,11 @@ body.chat-open .fab{opacity:0;pointer-events:none;transform:scale(.8)}
   .hero-img img{object-position:center 8%}
   .fc1{right:20px;bottom:20px}
 }
+/* Small tablet */
+@media (max-width:1100px){footer{padding-bottom:70px}}
+@media (max-width:900px){
+  .trust .container{grid-template-columns:1fr 1fr}.trust .t{flex-direction:row;padding:18px 12px;font-size:14px}.trust .t:nth-child(3)::before{display:none}
+}
 /* Mobile */
 @media (max-width:760px){
   section{padding:64px 0}
@@ -409,6 +414,12 @@ body.chat-open .fab{opacity:0;pointer-events:none;transform:scale(.8)}
   .calc-left,.calc-right,.cta-l,.cta-r{padding:28px 22px}
   .donut{width:130px;height:130px}.donut::after{width:84px;height:84px}
   .about-media .badge{position:relative;right:auto;bottom:auto;margin:-40px 16px 0;max-width:none}
+  .fab{right:14px;bottom:14px;gap:10px}.fab a,.fab button{width:46px;height:46px;font-size:21px}.fab .top{display:none}.fab .wa .icon{width:26px!important;height:26px!important}
+  footer{padding-bottom:70px}
+  .slide{padding:0}
+  .sec-head h2,.about h2,.why-copy h2{font-size:clamp(25px,7vw,32px)}
+  .sec-head p{font-size:15.5px}
+  .f-cta h3{font-size:22px}.f-call,.f-cta .btn-gold{width:100%;justify-content:center}.f-cta-btns{width:100%}
   .copy{flex-direction:column;text-align:center}.f-cta{padding:26px 22px;text-align:center;justify-content:center}.f-cta-btns{justify-content:center}
   .hero .cta{gap:12px}.btn{padding:14px 24px}
 }
