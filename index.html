@@ -251,7 +251,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .dots button.on{width:34px;background:var(--gold)}
 
 /* CTA */
-.cta-sec{padding:0 0 90px;background:#fff}
+.cta-sec{padding:0 0 150px;background:#fff}
 .cta-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:28px;overflow:hidden;box-shadow:0 30px 70px rgba(15,61,46,.2)}
 .cta-l{background:linear-gradient(140deg,var(--green-3),var(--green));color:#fff;padding:54px 46px;position:relative;overflow:hidden}
 .cta-l::after{content:"";position:absolute;inset:auto -60px -60px auto;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(212,168,95,.28),transparent 70%)}
@@ -271,20 +271,35 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .ok{display:none;padding:14px;border-radius:11px;background:#e5f3ea;color:#0f5132;font-weight:500;grid-column:1/-1}
 
 /* Footer */
-footer{background:var(--green-3);color:#c4d4cb;padding-top:70px}
-.f-grid{display:grid;grid-template-columns:1.5fr .8fr .9fr 1.3fr;gap:40px;padding-bottom:50px}
+footer{background:linear-gradient(180deg,var(--green-3),#071f17);color:#c4d4cb;padding-top:0;position:relative;border-top:3px solid var(--gold)}
+footer::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 90% 0,rgba(212,168,95,.1),transparent 70%);pointer-events:none}
+footer .container{position:relative}
+.f-cta{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;transform:translateY(-50%);margin-bottom:-14px;background:linear-gradient(120deg,var(--gold-2),var(--gold));color:var(--green-3);border-radius:22px;padding:34px 40px;box-shadow:0 24px 50px rgba(0,0,0,.28)}
+.f-cta h3{font-size:clamp(22px,2.6vw,30px);margin-bottom:4px}.f-cta p{opacity:.85}
+.f-cta-btns{display:flex;gap:14px;flex-wrap:wrap}
+.f-cta .btn-gold{background:var(--green-3);color:var(--gold-2);box-shadow:none}.f-cta .btn-gold:hover{background:var(--green);box-shadow:0 12px 26px rgba(10,44,33,.4)}
+.f-call{border:1.5px solid rgba(10,44,33,.35);color:var(--green-3)}.f-call:hover{background:rgba(255,255,255,.35)}
+.f-grid{display:grid;grid-template-columns:1.5fr .8fr .9fr 1.3fr;gap:44px;padding:20px 0 54px}
 footer .logo{border:0;padding:0;margin-bottom:18px}footer .logo b{color:#fff}footer .logo small{color:var(--gold-2)}
-footer h4{font-family:var(--serif);color:#fff;font-size:19px;margin-bottom:18px}
-footer ul{list-style:none;display:grid;gap:10px;font-size:14.5px}
-footer ul a:hover{color:var(--gold-2);padding-left:5px}footer ul a{transition:.2s}
+footer h4{font-family:var(--serif);color:#fff;font-size:19px;margin-bottom:22px;position:relative;padding-bottom:12px}
+footer h4::after{content:"";position:absolute;left:0;bottom:0;width:34px;height:2px;background:var(--gold)}
+footer ul{list-style:none;display:grid;gap:12px;font-size:14.5px}
+footer ul a{transition:.25s;display:inline-block}footer ul a:hover{color:var(--gold-2);transform:translateX(6px)}
 footer p{font-size:14.5px}
-.socials{display:flex;gap:10px;margin-top:20px}
+.f-contact{gap:16px}
+.f-contact li{display:flex;gap:12px;align-items:flex-start}
+.f-contact li>span{width:36px;height:36px;border-radius:10px;background:rgba(212,168,95,.15);color:var(--gold-2);display:grid;place-items:center;font-size:17px;flex:none}
+.f-contact li p,.f-contact li a{padding-top:6px;line-height:1.5}
+.socials{display:flex;gap:10px;margin-top:24px}
 .socials a{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;font-size:18px;transition:.3s}
 .socials a:hover{background:var(--gold);color:var(--green-3);transform:translateY(-4px);border-color:var(--gold)}
-.arn{margin-top:14px;padding:14px 16px;border:1px solid rgba(212,168,95,.35);border-radius:12px;font-size:13.5px}
-.arn b{color:var(--gold-2);display:block;font-size:15px}
+.arn{margin-top:20px;padding:16px 18px;border:1px solid rgba(212,168,95,.35);background:rgba(255,255,255,.04);border-radius:14px;font-size:13.5px;display:flex;gap:14px;align-items:flex-start}
+.arn-ic{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--gold-2),var(--gold));color:var(--green-3);display:grid;place-items:center;font-size:20px;flex:none}
+.arn b{color:var(--gold-2);display:block;font-size:15px;margin-bottom:2px}
+.arn em{display:block;font-style:normal;color:#fff;font-weight:600;margin-top:4px;letter-spacing:1px}
 .disc{border-top:1px solid rgba(255,255,255,.1);padding:22px 0;font-size:12.5px;color:#9db3a8}
-.copy{border-top:1px solid rgba(255,255,255,.1);padding:18px 0;font-size:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.copy{border-top:1px solid rgba(255,255,255,.1);padding:20px 0;font-size:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.copy a:hover{color:var(--gold-2)}
 
 /* Floating buttons */
 .fab{position:fixed;right:22px;bottom:22px;z-index:310;display:grid;gap:12px}
@@ -373,7 +388,7 @@ body.chat-open .fab{opacity:0;pointer-events:none;transform:scale(.8)}
   .calc-left,.calc-right,.cta-l,.cta-r{padding:28px 22px}
   .donut{width:130px;height:130px}.donut::after{width:84px;height:84px}
   .about-media .badge{position:relative;right:auto;bottom:auto;margin:-40px 16px 0;max-width:none}
-  .copy{flex-direction:column;text-align:center}
+  .copy{flex-direction:column;text-align:center}.f-cta{padding:26px 22px;text-align:center;justify-content:center}.f-cta-btns{justify-content:center}
   .hero .cta{gap:12px}.btn{padding:14px 24px}
 }
 </style>
@@ -682,19 +697,28 @@ body.chat-open .fab{opacity:0;pointer-events:none;transform:scale(.8)}
 
 <footer>
   <div class="container">
+    <div class="f-cta">
+      <div><h3>Ready to start your wealth journey?</h3><p>Talk to our advisor for personalized financial guidance — no obligation.</p></div>
+      <div class="f-cta-btns"><a class="btn btn-gold" href="#contact">Book a Consultation <svg class="icon"><use href="#i-arrow"/></svg></a><a class="btn f-call" href="tel:+919887218556"><svg class="icon"><use href="#i-phone"/></svg>+91 98872 18556</a></div>
+    </div>
     <div class="f-grid">
       <div>
         <a href="#home" class="logo"><svg viewBox="0 0 64 64" fill="none"><rect x="6" y="40" width="9" height="16" rx="1.5" fill="#b8883c"/><rect x="18" y="33" width="9" height="23" rx="1.5" fill="#d4a85f"/><rect x="30" y="26" width="9" height="30" rx="1.5" fill="#b8883c"/><rect x="42" y="18" width="9" height="38" rx="1.5" fill="#d4a85f"/><path d="M6 30l14-9 10 5 22-18" stroke="#e6c58a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M43 8h11v11" stroke="#e6c58a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>PRABHATI</b><small>RETIREWELL</small></span></a>
         <p>To build an affordable wealth creation platform for clients across industries.</p>
-        <div class="arn"><b>Kalu Ram Prajapat</b>AMFI Registered Mutual Fund Distributor | SIF Distributor<br>ARN-88824</div>
+        <div class="arn"><span class="arn-ic"><svg class="icon"><use href="#i-shield"/></svg></span><div><b>Kalu Ram Prajapat</b>AMFI Registered Mutual Fund Distributor | SIF Distributor<em>ARN-88824</em></div></div>
       </div>
-      <div><h4>Quick Links</h4><ul><li><a href="#about">About Us</a></li><li><a href="#services">Services</a></li><li><a href="#products">Products</a></li><li><a href="#calculators">Calculators</a></li><li><a href="#contact">Contact</a></li></ul></div>
-      <div><h4>Popular Posts</h4><ul><li><a href="#">Financial Planning</a></li><li><a href="#">Mutual Fund</a></li><li><a href="#">Insurance</a></li><li><a href="admin.html">Login</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms &amp; Conditions</a></li></ul></div>
-      <div><h4>Connect With Us</h4><p>Plot No. D-27 Govindpuri Hawasarak, near Hanuman Temple, Ramnagar, Sodala, Jaipur 302019</p><p style="margin-top:10px"><a href="tel:+919887218556">+91 98872 18556</a><br><a href="mailto:assestplanning@gmail.com">assestplanning@gmail.com</a></p>
+      <div><h4>Quick Links</h4><ul><li><a href="#about">About Us</a></li><li><a href="#services">Services</a></li><li><a href="#products">Products</a></li><li><a href="#calculators">Calculators</a></li><li><a href="#reviews">Client Reviews</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h4>Resources</h4><ul><li><a href="#">Financial Planning</a></li><li><a href="#">Mutual Fund</a></li><li><a href="#">Insurance</a></li><li><a href="admin.html">Login</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms &amp; Conditions</a></li></ul></div>
+      <div><h4>Connect With Us</h4>
+        <ul class="f-contact">
+          <li><span><svg class="icon"><use href="#i-pin"/></svg></span><p>Plot No. D-27 Govindpuri Hawasarak, near Hanuman Temple, Ramnagar, Sodala, Jaipur 302019</p></li>
+          <li><span><svg class="icon"><use href="#i-phone"/></svg></span><a href="tel:+919887218556">+91 98872 18556</a></li>
+          <li><span><svg class="icon"><use href="#i-mail"/></svg></span><a href="mailto:assestplanning@gmail.com">assestplanning@gmail.com</a></li>
+        </ul>
         <div class="socials"><a href="#" aria-label="Facebook"><svg class="icon"><use href="#i-fb"/></svg></a><a href="#" aria-label="LinkedIn"><svg class="icon"><use href="#i-in"/></svg></a><a href="#" aria-label="Instagram"><svg class="icon"><use href="#i-ig"/></svg></a><a href="#" aria-label="YouTube"><svg class="icon"><use href="#i-yt"/></svg></a></div></div>
     </div>
     <div class="disc"><b>Disclaimer:</b> Mutual funds and securities investments are subject to market risks. Past performance does not indicate future performance of the schemes of the fund. Please read offer documents carefully before investing.</div>
-    <div class="copy"><span>Copyright © 2026 Prabhati Assets. All rights reserved.</span><span>Designed &amp; Developed by Mobimerz</span></div>
+    <div class="copy"><span>Copyright © 2026 Prabhati Assets. All rights reserved.</span><span><a href="#">Privacy Policy</a> &nbsp;·&nbsp; <a href="#">Terms &amp; Conditions</a></span></div>
   </div>
 </footer>
 
