@@ -33,8 +33,9 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15}
 .btn-gold:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(212,168,95,.5)}
 .btn-gold .icon{transition:.3s}.btn-gold:hover .icon{transform:translateX(4px)}
 .btn-dark{background:var(--green);color:#fff}.btn-dark:hover{background:var(--green-2);transform:translateY(-3px);box-shadow:0 12px 26px rgba(15,61,46,.3)}
-.btn-link{color:#fff;padding:15px 4px;border-bottom:1.5px solid var(--gold);border-radius:0}
-.btn-link:hover{color:var(--gold-2)}
+.btn-link{color:#fff;border:1.5px solid var(--gold-2);background:rgba(255,255,255,.06);backdrop-filter:blur(4px)}
+.btn-link:hover{background:#fff;color:var(--green-3);border-color:#fff;transform:translateY(-3px);box-shadow:0 12px 26px rgba(0,0,0,.25)}
+.btn-link .icon{transition:.3s}.btn-link:hover .icon{transform:translateX(4px)}
 
 /* Top bar */
 .topbar{background:var(--green-3);color:#d9e4de;font-size:13px}
@@ -509,7 +510,7 @@ body.chat-open .fab{opacity:0;pointer-events:none;transform:scale(.8)}
       <p class="lead">Thoughtful financial planning and investment solutions designed to help you achieve your life goals.</p>
       <div class="cta">
         <a href="#contact" class="btn btn-gold">Book a Consultation <svg class="icon"><use href="#i-arrow"/></svg></a>
-        <a href="#services" class="btn btn-link">Explore Solutions</a>
+        <a href="#services" class="btn btn-link">Explore Solutions <svg class="icon"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
     <div class="hero-spacer"></div>
