@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client Portal | Prabhati Retirewell</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#0f3d2e;--green-2:#14503b;--green-3:#0a2c21;--gold:#d4a85f;--gold-2:#e6c58a;--gold-d:#b8883c;--cream:#fbf6ec;--cream-2:#f4ecdb;--ink:#1d2b25;--muted:#5d6b64;--serif:'Playfair Display',serif;--up:#198754;--down:#c0392b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}a{color:inherit;text-decoration:none}
+.icon{width:1.1em;height:1.1em;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:11px;font-weight:600;font-size:14px;transition:.25s}
+.btn-gold{background:linear-gradient(135deg,var(--gold-2),var(--gold));color:var(--green-3)}.btn-gold:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(212,168,95,.45)}
+.btn-line{border:1.5px solid rgba(15,61,46,.2)}.btn-line:hover{border-color:var(--gold)}
+.brand{display:flex;gap:12px;align-items:center}.brand b{font-family:var(--serif);font-size:22px;letter-spacing:2px;display:block;line-height:1}.brand small{letter-spacing:6px;font-size:10px;color:var(--gold-2)}
+
+/* Login */
+#login{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
+.l-art{background:linear-gradient(140deg,var(--green-3),var(--green));color:#fff;padding:60px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.l-art::after{content:"";position:absolute;right:-120px;bottom:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(212,168,95,.3),transparent 70%)}
+.l-art h1{font-family:var(--serif);font-size:clamp(34px,4vw,50px);line-height:1.15;margin-bottom:18px}.l-art h1 span{color:var(--gold-2)}
+.l-art p{color:#cfe0d7;max-width:460px}
+.l-art ul{list-style:none;display:grid;gap:14px;margin-top:34px;position:relative;z-index:1}
+.l-art li{display:flex;gap:12px;align-items:center;color:#e5eee9}.l-art li .icon{color:var(--gold);font-size:20px}
+.l-form{display:grid;place-items:center;padding:40px 24px}
+.l-card{width:min(420px,100%)}
+.l-card h2{font-family:var(--serif);font-size:34px;color:var(--green);margin-bottom:6px}.l-card>p{color:var(--muted);margin-bottom:28px}
+.in{margin-bottom:18px}.in label{display:block;font-size:13px;font-weight:600;margin-bottom:7px;color:var(--green-3)}
+.in div{position:relative}.in .icon{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.in input{width:100%;padding:14px 16px 14px 44px;border-radius:12px;border:1.5px solid rgba(15,61,46,.15);background:#fff;font:inherit;outline:none;transition:.25s}
+.in input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(212,168,95,.2)}
+.hint{background:#fff;border:1px dashed var(--gold);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--muted);margin:6px 0 20px}.hint b{color:var(--green)}
+.back{display:inline-flex;gap:6px;margin-top:22px;font-size:14px;color:var(--gold-d);font-weight:600}
+
+/* App shell */
+#app{display:none;min-height:100vh}
+aside{position:fixed;inset:0 auto 0 0;width:260px;background:var(--green-3);color:#c4d4cb;padding:24px 16px;display:flex;flex-direction:column;z-index:50;transition:.3s}
+aside .brand{color:#fff;padding:0 8px 26px}
+aside nav{display:grid;gap:4px;flex:1;align-content:start}
+aside nav button{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:11px;font-size:14.5px;font-weight:500;text-align:left;transition:.2s}
+aside nav button:hover{background:rgba(255,255,255,.07);color:#fff}
+aside nav button.on{background:linear-gradient(135deg,var(--gold-2),var(--gold));color:var(--green-3);font-weight:600}
+.rm{margin:14px 0;padding:16px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(212,168,95,.3);font-size:13px}
+.rm b{display:block;color:#fff;font-size:14px;margin-bottom:2px}.rm small{color:#a9c0b5;display:block;margin-bottom:10px}
+.rm a{display:flex;align-items:center;gap:8px;color:var(--gold-2);font-weight:600;padding:4px 0}
+aside .out{border:1px solid rgba(255,255,255,.15);display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:11px;width:100%}
+aside .out:hover{background:rgba(255,255,255,.08)}
+.main{margin-left:260px}
+.demo{background:var(--green);color:var(--gold-2);text-align:center;padding:8px;font-size:12.5px;letter-spacing:.5px}
+.bar{height:74px;background:#fff;border-bottom:1px solid rgba(15,61,46,.08);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:40;gap:14px}
+.bar h2{font-family:var(--serif);color:var(--green);font-size:24px}
+.bar .r{display:flex;align-items:center;gap:14px}
+.avatar{display:flex;align-items:center;gap:10px;font-size:14px}.avatar i{width:40px;height:40px;border-radius:50%;background:var(--green);color:var(--gold-2);display:grid;place-items:center;font-style:normal;font-weight:700}
+.avatar span small{display:block;color:var(--muted);font-size:12px}
+.menu-btn{display:none;width:42px;height:42px;border:1.5px solid var(--gold);border-radius:10px;place-items:center}
+.content{padding:30px}
+.page{display:none}.page.on{display:block;animation:in .5s}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+
+/* Hero value card */
+.val{background:linear-gradient(135deg,var(--green-3),var(--green-2));color:#fff;border-radius:22px;padding:30px 34px;display:grid;grid-template-columns:1.3fr 1fr;gap:30px;margin-bottom:24px;position:relative;overflow:hidden;box-shadow:0 18px 40px rgba(15,61,46,.25)}
+.val::after{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(212,168,95,.28),transparent 70%)}
+.val small{color:var(--gold-2);letter-spacing:3px;text-transform:uppercase;font-size:12px;font-weight:600}
+.val .big{font-family:var(--serif);font-size:clamp(34px,4.4vw,52px);font-weight:700;margin:6px 0 8px}
+.val .gain{display:inline-flex;gap:8px;align-items:center;background:rgba(34,197,94,.18);color:#86efac;padding:6px 14px;border-radius:20px;font-size:13.5px;font-weight:600}
+.val .side{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:center;position:relative;z-index:1}
+.val .side div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px 16px}
+.val .side span{display:block;font-size:12px;color:#b9cfc4}.val .side b{font-size:19px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:24px}
+.stat{background:#fff;border-radius:18px;padding:22px;box-shadow:0 8px 24px rgba(15,61,46,.07);border:1px solid rgba(212,168,95,.18);transition:.3s}
+.stat:hover{transform:translateY(-5px)}
+.stat .ic{width:46px;height:46px;border-radius:13px;background:var(--cream);color:var(--gold-d);display:grid;place-items:center;font-size:22px;margin-bottom:14px}
+.stat b{font-family:var(--serif);font-size:26px;color:var(--green);display:block}.stat span{color:var(--muted);font-size:13.5px}
+.grid2{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;margin-bottom:24px}
+.panel{background:#fff;border-radius:18px;padding:24px;box-shadow:0 8px 24px rgba(15,61,46,.07);border:1px solid rgba(212,168,95,.18)}
+.panel h3{font-family:var(--serif);color:var(--green);font-size:20px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.panel h3 em{font-style:normal;font-family:Inter;font-size:12.5px;color:var(--muted);font-weight:400}
+.line svg{width:100%;height:230px;display:block}
+.line .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px}
+.line path.area{fill:url(#ga)}.line path.ln{fill:none;stroke:var(--gold-d);stroke-width:3;stroke-linecap:round;stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 2s ease}
+.line path.ln.go{stroke-dashoffset:0}
+.line path.inv{fill:none;stroke:var(--green-2);stroke-width:2;stroke-dasharray:6 6}
+.legend{display:flex;gap:18px;font-size:12.5px;color:var(--muted);margin-top:10px}.legend i{display:inline-block;width:12px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.donut-w{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.donut{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;flex:none}
+.donut::after{content:"";width:96px;height:96px;border-radius:50%;background:#fff;grid-area:1/1}
+.dl{display:grid;gap:12px;font-size:13.5px;flex:1;min-width:140px}
+.dl div{display:flex;align-items:center;gap:10px}.dl i{width:12px;height:12px;border-radius:4px;flex:none}.dl b{margin-left:auto}
+.tw{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+.tbl th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);padding:10px 12px;border-bottom:1px solid rgba(15,61,46,.1)}
+.tbl td{padding:14px 12px;border-bottom:1px solid rgba(15,61,46,.06)}.tbl tr:hover td{background:var(--cream)}
+.tbl small{color:var(--muted);display:block;font-size:12px}
+.up{color:var(--up);font-weight:600}.dn{color:var(--down);font-weight:600}
+.pill{padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600;background:#e5f3ea;color:#0f5132;display:inline-block}
+.pill.n{background:#fff3d6;color:#8a5a00}
+.goals{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.goal{background:#fff;border-radius:18px;padding:24px;border:1px solid rgba(212,168,95,.18);box-shadow:0 8px 24px rgba(15,61,46,.07);text-align:center;transition:.3s}
+.goal:hover{transform:translateY(-6px)}
+.ring{width:120px;height:120px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;background:conic-gradient(var(--gold) var(--p),#ece5d3 0)}
+.ring::after{content:attr(data-p);grid-area:1/1;width:88px;height:88px;border-radius:50%;background:#fff;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:22px;color:var(--green)}
+.goal h4{font-family:var(--serif);font-size:19px;color:var(--green)}.goal p{font-size:13px;color:var(--muted);margin:4px 0 12px}
+.goal .amt{font-size:13px;display:flex;justify-content:space-between;border-top:1px solid rgba(15,61,46,.08);padding-top:12px}
+.docs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.doc{display:flex;gap:14px;align-items:center;padding:16px;border:1px solid rgba(15,61,46,.1);border-radius:14px;background:#fff;transition:.25s}
+.doc:hover{border-color:var(--gold);transform:translateX(4px)}
+.doc .ic{width:44px;height:44px;border-radius:12px;background:var(--cream);color:var(--gold-d);display:grid;place-items:center;font-size:21px;flex:none}
+.doc b{display:block;font-size:14.5px}.doc small{color:var(--muted)}.doc .dl2{margin-left:auto;color:var(--gold-d)}
+.sup{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.adv{display:flex;gap:16px;align-items:center;margin-bottom:18px}.adv i{width:62px;height:62px;border-radius:50%;background:var(--green);color:var(--gold-2);display:grid;place-items:center;font-family:var(--serif);font-size:26px;font-style:normal}
+.adv b{display:block;font-size:17px;color:var(--green)}.adv small{color:var(--muted)}
+.cl{display:grid;gap:12px;margin-bottom:20px;font-size:14.5px}.cl a{display:flex;gap:12px;align-items:center;color:var(--green-3)}.cl .icon{color:var(--gold-d);font-size:20px}
+.f{display:grid;gap:12px}.f input,.f select,.f textarea{width:100%;padding:13px 15px;border-radius:11px;border:1.5px solid rgba(15,61,46,.15);font:inherit;font-size:14px;outline:none}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--gold)}
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,100px);background:var(--green);color:#fff;padding:14px 24px;border-radius:12px;transition:.4s;z-index:99;box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.toast.show{transform:translate(-50%,0)}
+.shade{display:none}
+@media(max-width:1100px){.stats{grid-template-columns:repeat(2,1fr)}.grid2,.sup{grid-template-columns:1fr}.goals{grid-template-columns:repeat(2,1fr)}.val{grid-template-columns:1fr}}
+@media(max-width:900px){
+  #login{grid-template-columns:1fr}.l-art{display:none}
+  aside{transform:translateX(-100%)}aside.open{transform:none}
+  .shade.open{display:block;position:fixed;inset:0;background:rgba(10,44,33,.55);z-index:45}
+  .main{margin-left:0}.menu-btn{display:grid}.avatar span{display:none}.content{padding:18px}.bar{padding:0 16px}
+}
+@media(max-width:600px){.stats,.goals,.docs{grid-template-columns:1fr}.bar h2{font-size:20px}.bar .btn{display:none}.val{padding:24px 20px}.val .side{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="mark" viewBox="0 0 64 64"><rect x="6" y="40" width="9" height="16" rx="1.5" fill="#b8883c"/><rect x="18" y="33" width="9" height="23" rx="1.5" fill="#d4a85f"/><rect x="30" y="26" width="9" height="30" rx="1.5" fill="#b8883c"/><rect x="42" y="18" width="9" height="38" rx="1.5" fill="#d4a85f"/><path d="M6 30l14-9 10 5 22-18M43 8h11v11" stroke="#e6c58a" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="pie" viewBox="0 0 24 24"><path d="M12 3v9h9"/><circle cx="12" cy="12" r="9"/></symbol>
+<symbol id="repeat" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></symbol>
+<symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+<symbol id="doc" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5M9 13h7M9 17h5"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17v.01"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="wallet" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1"/></symbol>
+<symbol id="chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></symbol>
+<symbol id="dl" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z"/></symbol>
+</defs></svg>
+
+<!-- LOGIN -->
+<div id="login">
+  <div class="l-art">
+    <div class="brand"><svg width="52" height="52"><use href="#mark"/></svg><span><b>PRABHATI</b><small>RETIREWELL</small></span></div>
+    <div style="position:relative;z-index:1">
+      <h1>Your wealth, <span>always in view.</span></h1>
+      <p>Track your investments, SIPs and goals in one secure place — and reach your advisor whenever you need.</p>
+      <ul>
+        <li><svg class="icon"><use href="#check"/></svg>Live portfolio value &amp; returns</li>
+        <li><svg class="icon"><use href="#check"/></svg>SIP schedule &amp; goal progress</li>
+        <li><svg class="icon"><use href="#check"/></svg>Statements &amp; tax documents</li>
+        <li><svg class="icon"><use href="#check"/></svg>Direct line to your advisor</li>
+      </ul>
+    </div>
+    <small style="color:#a9c0b5;position:relative;z-index:1">© 2026 Prabhati Assets</small>
+  </div>
+  <div class="l-form">
+    <form class="l-card" id="lf">
+      <h2>Client login</h2><p>Sign in to view your portfolio.</p>
+      <div class="in"><label>Email or client ID</label><div><svg class="icon"><use href="#mail"/></svg><input id="em" value="client@prabhati.com" required></div></div>
+      <div class="in"><label>Password</label><div><svg class="icon"><use href="#lock"/></svg><input id="pw" type="password" value="demo1234" required></div></div>
+      <div class="hint"><b>Demo preview:</b> credentials are pre-filled — just click Sign in.</div>
+      <button class="btn btn-gold" style="width:100%">Sign in</button>
+      <a class="back" href="index.html">← Back to website</a>
+    </form>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <aside id="side">
+    <div class="brand"><svg width="44" height="44"><use href="#mark"/></svg><span><b style="font-size:20px">PRABHATI</b><small>CLIENT PORTAL</small></span></div>
+    <nav id="nav">
+      <button data-p="dash" class="on"><svg class="icon"><use href="#grid"/></svg>Overview</button>
+      <button data-p="port"><svg class="icon"><use href="#pie"/></svg>My Portfolio</button>
+      <button data-p="sip"><svg class="icon"><use href="#repeat"/></svg>My SIPs</button>
+      <button data-p="goals"><svg class="icon"><use href="#target"/></svg>My Goals</button>
+      <button data-p="docs"><svg class="icon"><use href="#doc"/></svg>Documents</button>
+      <button data-p="help"><svg class="icon"><use href="#help"/></svg>Help &amp; Advisor</button>
+    </nav>
+    <div class="rm"><b>Your advisor</b><small>Kalu Ram Prajapat</small><a href="tel:+919887218556"><svg class="icon"><use href="#phone"/></svg>+91 98872 18556</a></div>
+    <button class="out" id="logout"><svg class="icon"><use href="#out"/></svg>Sign out</button>
+  </aside>
+  <div class="shade" id="shade"></div>
+  <div class="main">
+    <div class="demo">DEMO PREVIEW — sample data shown for presentation</div>
+    <div class="bar">
+      <div style="display:flex;align-items:center;gap:12px"><button class="menu-btn" id="mb"><svg class="icon"><use href="#menu"/></svg></button><h2 id="ttl">Overview</h2></div>
+      <div class="r"><a href="index.html" target="_blank" class="btn btn-line">Visit website</a><div class="avatar"><i>R</i><span>Rahul Sharma<small>Client ID PR-1024</small></span></div></div>
+    </div>
+    <div class="content">
+
+      <!-- OVERVIEW -->
+      <div class="page on" id="p-dash">
+        <div class="val">
+          <div style="position:relative;z-index:1"><small>Current portfolio value</small><div class="big">₹24,63,850</div><span class="gain">▲ ₹6,21,350 (+33.7%) overall gain</span></div>
+          <div class="side"><div><span>Invested</span><b>₹18,42,500</b></div><div><span>XIRR</span><b>14.2% p.a.</b></div><div><span>Today’s change</span><b class="up" style="color:#86efac">+₹8,420</b></div><div><span>Next SIP</span><b>05 Jan 2027</b></div></div>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="ic"><svg class="icon"><use href="#wallet"/></svg></div><b>6</b><span>Active schemes</span></div>
+          <div class="stat"><div class="ic"><svg class="icon"><use href="#repeat"/></svg></div><b>₹42,000</b><span>Monthly SIP</span></div>
+          <div class="stat"><div class="ic"><svg class="icon"><use href="#target"/></svg></div><b>3</b><span>Goals on track</span></div>
+          <div class="stat"><div class="ic"><svg class="icon"><use href="#chart"/></svg></div><b>Moderate</b><span>Risk profile</span></div>
+        </div>
+        <div class="grid2">
+          <div class="panel line"><h3>Portfolio growth <em>Last 12 months</em></h3>
+            <svg viewBox="0 0 600 230" preserveAspectRatio="none"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4a85f" stop-opacity=".45"/><stop offset="1" stop-color="#d4a85f" stop-opacity="0"/></linearGradient></defs>
+              <path class="area" d="M0 190 L50 182 L100 176 L150 160 L200 164 L250 140 L300 128 L350 132 L400 104 L450 92 L500 70 L550 58 L600 40 L600 230 L0 230Z"/>
+              <path class="inv" d="M0 200 L600 112"/>
+              <path class="ln" id="ln" d="M0 190 L50 182 L100 176 L150 160 L200 164 L250 140 L300 128 L350 132 L400 104 L450 92 L500 70 L550 58 L600 40"/></svg>
+            <div class="lbl"><span>Jan</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Nov</span><span>Dec</span></div>
+            <div class="legend"><span><i style="background:var(--gold-d)"></i>Portfolio value</span><span><i style="background:var(--green-2)"></i>Amount invested</span></div></div>
+          <div class="panel"><h3>Asset allocation</h3><div class="donut-w"><div class="donut" style="background:conic-gradient(#0f3d2e 0 55%,#d4a85f 55% 80%,#8fb9a3 80% 92%,#e6c58a 92% 100%)"></div>
+            <div class="dl"><div><i style="background:#0f3d2e"></i>Equity<b>55%</b></div><div><i style="background:#d4a85f"></i>Debt<b>25%</b></div><div><i style="background:#8fb9a3"></i>Hybrid<b>12%</b></div><div><i style="background:#e6c58a"></i>Gold<b>8%</b></div></div></div></div>
+        </div>
+        <div class="panel"><h3>Recent transactions <button class="btn btn-line" data-go="port" style="padding:8px 16px">View portfolio</button></h3><div class="tw"><table class="tbl">
+          <tr><th>Date</th><th>Scheme</th><th>Type</th><th>Amount</th><th>Status</th></tr>
+          <tr><td>05 Dec</td><td>Parag Parikh Flexi Cap<small>Equity</small></td><td>SIP</td><td>₹10,000</td><td><span class="pill">Success</span></td></tr>
+          <tr><td>05 Dec</td><td>HDFC Mid-Cap Opportunities<small>Equity</small></td><td>SIP</td><td>₹8,000</td><td><span class="pill">Success</span></td></tr>
+          <tr><td>02 Dec</td><td>ICICI Pru Corporate Bond<small>Debt</small></td><td>Lump sum</td><td>₹50,000</td><td><span class="pill">Success</span></td></tr>
+          <tr><td>05 Nov</td><td>Axis ELSS Tax Saver<small>Equity</small></td><td>SIP</td><td>₹5,000</td><td><span class="pill">Success</span></td></tr></table></div></div>
+      </div>
+
+      <!-- PORTFOLIO -->
+      <div class="page" id="p-port"><div class="panel"><h3>Holdings <em>Sample schemes for demonstration</em></h3><div class="tw"><table class="tbl">
+        <tr><th>Scheme</th><th>Invested</th><th>Current value</th><th>Returns</th><th>XIRR</th></tr>
+        <tr><td>Parag Parikh Flexi Cap<small>Equity · Flexi cap</small></td><td>₹5,20,000</td><td>₹7,48,300</td><td class="up">+43.9%</td><td>16.1%</td></tr>
+        <tr><td>HDFC Mid-Cap Opportunities<small>Equity · Mid cap</small></td><td>₹3,60,000</td><td>₹5,02,100</td><td class="up">+39.5%</td><td>17.4%</td></tr>
+        <tr><td>Axis ELSS Tax Saver<small>Equity · ELSS</small></td><td>₹2,10,000</td><td>₹2,71,450</td><td class="up">+29.3%</td><td>12.8%</td></tr>
+        <tr><td>ICICI Pru Corporate Bond<small>Debt · Corporate bond</small></td><td>₹3,50,000</td><td>₹4,02,600</td><td class="up">+15.0%</td><td>7.4%</td></tr>
+        <tr><td>SBI Equity Hybrid<small>Hybrid</small></td><td>₹2,52,500</td><td>₹3,01,900</td><td class="up">+19.6%</td><td>11.2%</td></tr>
+        <tr><td>Nippon India Gold Savings<small>Gold</small></td><td>₹1,50,000</td><td>₹1,37,500</td><td class="dn">-8.3%</td><td>-2.1%</td></tr></table></div></div></div>
+
+      <!-- SIPS -->
+      <div class="page" id="p-sip"><div class="panel"><h3>Active SIPs <button class="btn btn-gold" style="padding:9px 18px" onclick="toast('Our advisor will help you start a new SIP')">+ Start new SIP</button></h3><div class="tw"><table class="tbl">
+        <tr><th>Scheme</th><th>Amount</th><th>Date</th><th>Next due</th><th>Status</th></tr>
+        <tr><td>Parag Parikh Flexi Cap</td><td>₹10,000</td><td>5th monthly</td><td>05 Jan 2027</td><td><span class="pill">Active</span></td></tr>
+        <tr><td>HDFC Mid-Cap Opportunities</td><td>₹8,000</td><td>5th monthly</td><td>05 Jan 2027</td><td><span class="pill">Active</span></td></tr>
+        <tr><td>Axis ELSS Tax Saver</td><td>₹5,000</td><td>5th monthly</td><td>05 Jan 2027</td><td><span class="pill">Active</span></td></tr>
+        <tr><td>SBI Equity Hybrid</td><td>₹9,000</td><td>10th monthly</td><td>10 Jan 2027</td><td><span class="pill">Active</span></td></tr>
+        <tr><td>ICICI Pru Corporate Bond</td><td>₹10,000</td><td>15th monthly</td><td>15 Jan 2027</td><td><span class="pill n">Review due</span></td></tr></table></div></div></div>
+
+      <!-- GOALS -->
+      <div class="page" id="p-goals"><div class="goals">
+        <div class="goal"><div class="ring" style="--p:62%" data-p="62%"></div><h4>Retirement</h4><p>Target year 2046</p><div class="amt"><span>₹24.6 L saved</span><b>₹3.2 Cr</b></div></div>
+        <div class="goal"><div class="ring" style="--p:41%" data-p="41%"></div><h4>Child education</h4><p>Target year 2037</p><div class="amt"><span>₹10.3 L saved</span><b>₹25 L</b></div></div>
+        <div class="goal"><div class="ring" style="--p:78%" data-p="78%"></div><h4>Dream house</h4><p>Target year 2030</p><div class="amt"><span>₹31 L saved</span><b>₹40 L</b></div></div>
+      </div></div>
+
+      <!-- DOCS -->
+      <div class="page" id="p-docs"><div class="panel"><h3>Statements &amp; documents</h3><div class="docs">
+        <a class="doc" href="#" onclick="toast('Demo — download not available');return false"><span class="ic"><svg class="icon"><use href="#doc"/></svg></span><div><b>Portfolio statement</b><small>December 2026 · PDF</small></div><svg class="icon dl2"><use href="#dl"/></svg></a>
+        <a class="doc" href="#" onclick="toast('Demo — download not available');return false"><span class="ic"><svg class="icon"><use href="#doc"/></svg></span><div><b>Capital gains report</b><small>FY 2025-26 · PDF</small></div><svg class="icon dl2"><use href="#dl"/></svg></a>
+        <a class="doc" href="#" onclick="toast('Demo — download not available');return false"><span class="ic"><svg class="icon"><use href="#doc"/></svg></span><div><b>ELSS tax certificate (80C)</b><small>FY 2025-26 · PDF</small></div><svg class="icon dl2"><use href="#dl"/></svg></a>
+        <a class="doc" href="#" onclick="toast('Demo — download not available');return false"><span class="ic"><svg class="icon"><use href="#doc"/></svg></span><div><b>KYC &amp; account forms</b><small>Forms · PDF</small></div><svg class="icon dl2"><use href="#dl"/></svg></a>
+      </div></div></div>
+
+      <!-- HELP -->
+      <div class="page" id="p-help"><div class="sup">
+        <div class="panel"><h3>Your advisor</h3><div class="adv"><i>K</i><div><b>Kalu Ram Prajapat</b><small>AMFI Registered MFD · ARN-88824</small></div></div>
+          <div class="cl"><a href="tel:+919887218556"><svg class="icon"><use href="#phone"/></svg>+91 98872 18556</a><a href="mailto:assestplanning@gmail.com"><svg class="icon"><use href="#mail"/></svg>assestplanning@gmail.com</a><a href="https://wa.me/919887218556" target="_blank" rel="noopener"><svg class="icon"><use href="#chat"/></svg>Chat on WhatsApp</a></div>
+          <a class="btn btn-gold" href="tel:+919887218556">Call your advisor</a></div>
+        <div class="panel"><h3>Send a request</h3><form class="f" onsubmit="event.preventDefault();toast('Request sent (demo)');this.reset()">
+          <select><option>Schedule a portfolio review</option><option>Start / stop a SIP</option><option>Update contact details</option><option>Other</option></select>
+          <textarea rows="4" placeholder="Add a note for your advisor…"></textarea><button class="btn btn-gold">Submit request</button></form></div>
+      </div></div>
+
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)};
+const T={dash:'Overview',port:'My Portfolio',sip:'My SIPs',goals:'My Goals',docs:'Documents',help:'Help & Advisor'};
+function go(p){$$('.page').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));$('#ttl').textContent=T[p];
+  $('#side').classList.remove('open');$('#shade').classList.remove('open');scrollTo(0,0);
+  if(p==='dash'){const l=$('#ln');l.classList.remove('go');setTimeout(()=>l.classList.add('go'),80)}}
+$$('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.p));$$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+$('#mb').onclick=()=>{$('#side').classList.add('open');$('#shade').classList.add('open')};
+$('#shade').onclick=()=>{$('#side').classList.remove('open');$('#shade').classList.remove('open')};
+function show(on){$('#login').style.display=on?'none':'grid';$('#app').style.display=on?'block':'none';if(on)go('dash')}
+$('#lf').onsubmit=e=>{e.preventDefault();sessionStorage.setItem('pr_client','1');show(true)};
+$('#logout').onclick=()=>{sessionStorage.removeItem('pr_client');show(false)};
+if(sessionStorage.getItem('pr_client'))show(true);
+</script>
+</body>
+</html>
